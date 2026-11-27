@@ -1,0 +1,10 @@
+{
+  "name": "Darb — Lebanon Trails, 4x4 & Camping",
+  "short_name": "Darb",
+  "description": "Curated hiking trails, 4x4 overland tracks, and camping spots across Lebanon.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#059669",
+  "orientation": "portrait"
+}
