@@ -81,13 +81,21 @@ export default function ExploreView({
       {/* Header */}
       <div className="px-4 pt-5 pb-3">
         <div className="flex items-center justify-between">
-          <div>
-            <p className="text-xs font-medium uppercase tracking-widest text-zinc-500">
-              Lebanon Outdoors
-            </p>
-            <h1 className="mt-0.5 text-2xl font-semibold tracking-tight text-white">
-              Explore <span className="text-[#c6f135]">Darb</span>
-            </h1>
+          <div className="flex items-center gap-2.5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/icon.svg"
+              alt="Darb logo"
+              className="h-9 w-9 rounded-xl"
+            />
+            <div>
+              <p className="text-[10px] font-medium uppercase tracking-widest text-zinc-500">
+                Lebanon Outdoors
+              </p>
+              <h1 className="text-xl font-semibold tracking-tight text-white">
+                Explore <span className="text-[#c6f135]">Darb</span>
+              </h1>
+            </div>
           </div>
           <button
             onClick={onOpenMap}

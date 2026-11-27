@@ -948,16 +948,22 @@ export default function HomePage() {
                           id: "topo",
                           title: "Terrain",
                           desc: "Contours & peaks",
+                          previewUrl:
+                            "https://a.tile.opentopomap.org/12/2456/1629.png",
                         },
                         {
                           id: "satellite",
                           title: "Satellite",
                           desc: "Aerial imagery",
+                          previewUrl:
+                            "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/12/1629/2456",
                         },
                         {
                           id: "street",
                           title: "Street",
                           desc: "Roads & towns",
+                          previewUrl:
+                            "https://tile.openstreetmap.org/12/2456/1629.png",
                         },
                       ] as const
                     ).map((opt) => {
@@ -969,21 +975,29 @@ export default function HomePage() {
                             setMapLayer(opt.id);
                             setMapTypeOpen(false);
                           }}
-                          className={`rounded-2xl border p-3 text-left transition ${
+                          className={`overflow-hidden rounded-2xl border p-1.5 text-left transition ${
                             active
                               ? "border-[#c6f135] bg-[#c6f135]/15"
                               : "border-zinc-800 bg-[#141815] hover:border-zinc-700"
                           }`}
                         >
-                          <div
-                            className={`text-xs font-semibold ${
-                              active ? "text-[#c6f135]" : "text-white"
-                            }`}
-                          >
-                            {opt.title}
-                          </div>
-                          <div className="mt-0.5 text-[10px] text-zinc-400">
-                            {opt.desc}
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={opt.previewUrl}
+                            alt={opt.title}
+                            className="h-16 w-full rounded-xl object-cover"
+                          />
+                          <div className="px-1 pt-2 pb-1">
+                            <div
+                              className={`text-xs font-semibold ${
+                                active ? "text-[#c6f135]" : "text-white"
+                              }`}
+                            >
+                              {opt.title}
+                            </div>
+                            <div className="mt-0.5 text-[10px] text-zinc-400">
+                              {opt.desc}
+                            </div>
                           </div>
                         </button>
                       );
